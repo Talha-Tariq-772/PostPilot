@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" href="%PUBLIC_URL%/favicon.ico" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f6f8fc" />
+    <meta
+      name="description"
+      content="PostPilot — Modern Editorial Content Management Dashboard"
+    />
+    <title>PostPilot</title>
+    <script>
+      (function () {
+        var storageKey = "postpilot-dashboard-theme";
+        var lightTheme = "light";
+        var darkTheme = "dark";
+        var theme = lightTheme;
+        var source = "system";
+
+        try {
+          var storedTheme = window.localStorage.getItem(storageKey);
+          var prefersDark =
+            window.matchMedia &&
+            window.matchMedia("(prefers-color-scheme: dark)").matches;
+
+          if (storedTheme === lightTheme || storedTheme === darkTheme) {
+            theme = storedTheme;
+            source = "user";
+          } else if (prefersDark) {
+            theme = darkTheme;
+          }
+        } catch (error) {
+          theme = lightTheme;
+          source = "system";
+        }
+
+        var root = document.documentElement;
+        var metaThemeColor = document.querySelector('meta[name="theme-color"]');
+        var isDark = theme === darkTheme;
+
+        root.classList.toggle(darkTheme, isDark);
+        root.dataset.theme = theme;
+        root.dataset.themeSource = source;
+        root.style.colorScheme = isDark ? darkTheme : lightTheme;
+
+        if (metaThemeColor) {
+          metaThemeColor.setAttribute("content", isDark ? "#020617" : "#f6f8fc");
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <noscript>You need to enable JavaScript to run this app.</noscript>
+    <div id="root"></div>
+  </body>
+</html>
